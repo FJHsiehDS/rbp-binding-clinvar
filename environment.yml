@@ -1,0 +1,24 @@
+name: rbp-project
+channels:
+  - bioconda
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.11
+  - samtools
+  - bedtools
+  - bcftools
+  - tabix
+  - pysam
+  - pyfaidx
+  - biopython
+  - pandas
+  - numpy
+  - scikit-learn
+  - matplotlib
+  - jupyter
+  - pytorch
+  - mlflow
+  - pip
+  - pip:
+      - fair-esm   
