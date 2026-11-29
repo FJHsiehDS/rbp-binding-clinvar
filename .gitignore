@@ -1,0 +1,22 @@
+# Raw and intermediate data, see README
+data/
+processed/
+
+# Per-RBP datasets and fine-tuned checkpoints (rebuilt by preprocess.ipynb / run_all_rbps.sh)
+bert-rbp/sample_dataset/
+bert-rbp/pretrained/.cache/
+bert-rbp/scripts/runs/
+*.bin
+*.npy
+*.npz
+*.log
+
+# Papers and drafts
+*.pdf
+*.docx
+*.tex
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
