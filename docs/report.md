@@ -17,7 +17,7 @@ Split by chromosome, the same for all 5 RBPs:
 - val: chr13, chr16, chr18, chr19
 - train: everything else
 
-Random splits let similar sequences end up in both train and test, which inflates scores. Holding out whole chromosomes avoids that. Using the same chromosomes for every protein follows ENCODE-DREAM, which held out the same chromosomes for every TF.
+Random splits let similar sequences end up in both train and test, which inflates scores. Holding out whole chromosomes avoids that. Using the same chromosomes for every protein follows ENCODE-DREAM, which held out the same chromosomes (chr1, chr8, chr21) for every TF. I picked the test and val chromosomes from the real peak counts so the pooled split lands near BERT-RBP's 64/16/20 ratio.
 
 Pooled over all RBPs the split is 64/16/20, but individual RBPs vary:
 
@@ -35,7 +35,7 @@ Leakage check (`preprocessing/check_leakage.py`): even with whole chromosomes he
 
 Checks on the final datasets: no chromosome in more than one split, no duplicate sequences, and positive/negative GC distributions overlap.
 
-Output formats: BERT-RBP gets 3-mer tokenized DNA in tsv files. RNA-FM gets raw RNA strings in csv files (exported, not trained). A one-hot npz for a CNN baseline is also written, but I didn't use it.
+Output formats: BERT-RBP gets 3-mer tokenized DNA in tsv files. A one-hot npz for a CNN baseline is also written, but I didn't use it.
 
 <!-- your words: anything you tried here that didn't work, or why you made these choices -->
 
@@ -132,7 +132,6 @@ Conservation alone is a much better predictor than delta for every RBP. After co
 
 ## 5. Limitations
 
-- RNA-FM wasn't fine-tuned, so there's no architecture comparison on my side.
 - TARDBP and RBFOX2 need a test that includes splice-site variants.
 - The final sets are small (1.6k to 4.8k variants per RBP), so the IGF2BP1 result needs replication on independent data.
 - I didn't control for other proteins whose binding sites overlap these peaks.

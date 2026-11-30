@@ -41,6 +41,15 @@ def build_clinvar_bed():
     return df
 
 
+def build_consequence_table():
+    # MC (molecular consequence) per variant, used by the non-coding filter downstream
+    out_path = os.path.join(PROJECT, "data", "clinvar_consequence.tsv")
+    vcf_path = os.path.join(PROJECT, "data", "clinvar_snv_filtered.vcf.gz")
+    cmd = f"bcftools query -f '%CHROM\\t%POS\\t%INFO/MC\\n' {vcf_path} > {out_path}"
+    subprocess.run(cmd, shell=True, check=True)
+    print(f"wrote {out_path}")
+
+
 def restrict_genes_for_rbp(rbp):
     gene_hits_path = os.path.join(PROJECT, "data", "eclips", rbp, f"{rbp}.gene_hits.bed")
     gene_hits_cols = ["p_chrom", "p_start", "p_end", "g_chrom", "g_start", "g_end", "gene_id", "score", "strand"]
@@ -100,6 +109,7 @@ def build_ref_alt_windows(hits, fasta):
 
 def main():
     build_clinvar_bed()
+    build_consequence_table()
     fasta = Fasta(os.path.join(PROJECT, "data", "reference", "Homo_sapiens.GRCh38.dna.primary_assembly.fa"))
 
     counts = []
